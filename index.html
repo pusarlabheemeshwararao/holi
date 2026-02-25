@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HOLI SPLASH 2026 — Beyond Heaven · Hyderabad Beach</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #f5c842;
+  --gold2: #ffeaa0;
+  --pink: #ff2d78;
+  --magenta: #e0008f;
+  --cyan: #00ffe7;
+  --orange: #ff7a00;
+  --violet: #7b00ff;
+  --deep: #04000f;
+  --card-bg: rgba(255,255,255,0.04);
+  --border: rgba(245,200,66,0.18);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--deep);
+  color: #fff;
+  overflow-x: hidden;
+  cursor: crosshair;
+}
+
+/* Custom cursor */
+body::after {
+  content: '';
+  width: 18px; height: 18px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s;
+  mix-blend-mode: difference;
+}
+
+/* ─── CANVAS PARTICLES ─── */
+#particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 4rem;
+  background: rgba(4,0,15,0.92);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.4rem;
+  background: linear-gradient(90deg, var(--gold), var(--pink), var(--cyan));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 2px;
+}
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding: 7rem 2rem 4rem;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 15% 40%, rgba(255,45,120,0.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 25%, rgba(123,0,255,0.2) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 90%, rgba(0,255,231,0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(245,200,66,0.06) 0%, transparent 70%),
+    linear-gradient(180deg, #04000f 0%, #09001f 100%);
+}
+
+/* Floating color orbs */
+.orb { position: absolute; border-radius: 50%; filter: blur(90px); pointer-events: none; animation: orbFloat 12s ease-in-out infinite alternate; }
+@keyframes orbFloat {
+  0% { transform: translate(0,0) scale(1); }
+  100% { transform: translate(40px,60px) scale(1.15); }
+}
+
+.eyebrow {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 6px; text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(245,200,66,0.35);
+  padding: 0.5rem 1.5rem; border-radius: 50px;
+  margin-bottom: 2rem;
+  display: inline-block;
+  background: rgba(245,200,66,0.06);
+  animation: fadeUp 1s ease both;
+  position: relative; z-index: 2;
+}
+
+.hero-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(3.5rem, 11vw, 10rem);
+  line-height: 0.92;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, #fff 0%, var(--gold) 35%, var(--pink) 65%, var(--cyan) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: fadeUp 1s 0.2s ease both;
+  position: relative; z-index: 2;
+  filter: drop-shadow(0 0 60px rgba(245,200,66,0.3));
+}
+
+.hero-title-2 {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.8rem, 5vw, 4rem);
+  letter-spacing: 6px;
+  color: rgba(255,255,255,0.85);
+  margin-top: 0.5rem;
+  animation: fadeUp 1s 0.35s ease both;
+  position: relative; z-index: 2;
+}
+
+.hero-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2.5vw, 1.6rem);
+  color: var(--gold2);
+  margin: 1.5rem 0;
+  animation: fadeUp 1s 0.5s ease both;
+  position: relative; z-index: 2;
+  letter-spacing: 1px;
+}
+
+.heaven-text {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(0.9rem, 2vw, 1.3rem);
+  background: linear-gradient(90deg, var(--cyan), var(--gold), var(--pink));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  letter-spacing: 3px;
+  margin-bottom: 2rem;
+  animation: fadeUp 1s 0.6s ease both;
+  position: relative; z-index: 2;
+}
+
+.hero-pills {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  margin: 1.5rem 0;
+  animation: fadeUp 1s 0.7s ease both;
+  position: relative; z-index: 2;
+}
+.pill {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px);
+  padding: 0.55rem 1.3rem;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: flex; align-items: center; gap: 0.5rem;
+  color: rgba(255,255,255,0.85);
+}
+
+.price-badge {
+  background: linear-gradient(135deg, rgba(245,200,66,0.15), rgba(245,200,66,0.05));
+  border: 1.5px solid var(--gold);
+  border-radius: 16px;
+  padding: 1rem 2.5rem;
+  margin: 1.5rem auto;
+  display: inline-block;
+  animation: fadeUp 1s 0.8s ease both;
+  position: relative; z-index: 2;
+}
+.price-badge .label { font-size: 0.72rem; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; }
+.price-badge .amount { font-family: 'Cinzel Decorative', serif; font-size: 2.2rem; color: #fff; }
+
+.hero-btns {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  animation: fadeUp 1s 0.9s ease both;
+  position: relative; z-index: 2;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--pink), var(--violet));
+  color: #fff; font-size: 0.9rem; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase;
+  padding: 1rem 2.8rem; border-radius: 50px; border: none; cursor: pointer;
+  box-shadow: 0 0 50px rgba(255,45,120,0.45);
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-decoration: none;
+}
+.btn-primary:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 0 80px rgba(255,45,120,0.65); }
+.btn-outline {
+  background: transparent; color: var(--gold);
+  border: 1.5px solid var(--gold); font-size: 0.9rem; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase;
+  padding: 1rem 2.8rem; border-radius: 50px; cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  text-decoration: none;
+}
+.btn-outline:hover { background: rgba(245,200,66,0.1); transform: translateY(-4px); }
+
+@keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+
+/* ─── DIVIDER ─── */
+.divider {
+  width: 100%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0;
+}
+
+/* ─── SECTION BASE ─── */
+.section-wrap { padding: 7rem 2rem; max-width: 1200px; margin: 0 auto; position: relative; z-index: 2; }
+.s-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  text-align: center;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+.s-sub {
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 4rem;
+}
+.gold { color: var(--gold); }
+.pink { color: var(--pink); }
+.cyan-c { color: var(--cyan); }
+
+/* ─── HEAVEN SECTION ─── */
+.heaven-section {
+  background: linear-gradient(180deg, #04000f, #08001a, #04000f);
+  padding: 8rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.heaven-inner { max-width: 900px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 2; }
+.heaven-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(245,200,66,0.08) 0%, transparent 70%);
+}
+.heaven-quote {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  line-height: 1.4;
+  background: linear-gradient(135deg, var(--gold2), var(--gold), #fff);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  margin-bottom: 2rem;
+  filter: drop-shadow(0 0 30px rgba(245,200,66,0.4));
+}
+.heaven-desc {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.7);
+  font-style: italic;
+}
+.stars-row { font-size: 1.5rem; letter-spacing: 8px; margin: 1.5rem 0; opacity: 0.7; }
+
+/* ─── EVENTS GRID ─── */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+.event-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 2.2rem;
+  transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+  position: relative;
+  overflow: hidden;
+}
+.event-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(245,200,66,0.04), transparent);
+  border-radius: 24px;
+}
+.event-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: var(--gold);
+  box-shadow: 0 20px 60px rgba(245,200,66,0.1);
+}
+.event-icon { font-size: 2.8rem; margin-bottom: 1rem; }
+.event-card h3 { font-family: 'Cinzel Decorative', serif; font-size: 1.1rem; margin-bottom: 0.7rem; color: var(--gold); letter-spacing: 1px; }
+.event-card p { font-size: 0.88rem; color: rgba(255,255,255,0.58); line-height: 1.7; }
+
+/* ─── COSTUME SECTION ─── */
+.costume-section {
+  background: linear-gradient(135deg, rgba(255,45,120,0.05), rgba(0,255,231,0.04));
+  border-top: 1px solid rgba(255,45,120,0.15);
+  border-bottom: 1px solid rgba(0,255,231,0.1);
+  padding: 7rem 0;
+}
+.costume-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 1rem;
+  margin-top: 3rem;
+}
+.costume-item {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 1.2rem 1rem;
+  text-align: center;
+  font-size: 0.83rem;
+  color: rgba(255,255,255,0.75);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.3s;
+  cursor: default;
+}
+.costume-item:hover {
+  background: rgba(245,200,66,0.08);
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: scale(1.05);
+}
+.costume-icon { font-size: 1.8rem; display: block; margin-bottom: 0.6rem; }
+
+/* ─── TEAM SECTION ─── */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+.team-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.team-card:hover { transform: translateY(-6px); border-color: var(--cyan); }
+.team-avatar {
+  width: 70px; height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink), var(--violet));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem;
+  margin: 0 auto 1rem;
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 20px rgba(245,200,66,0.2);
+}
+.team-card h4 { font-family: 'Cinzel Decorative', serif; font-size: 0.9rem; color: var(--gold); margin-bottom: 0.4rem; letter-spacing: 1px; }
+.team-card .role { font-size: 0.72rem; color: rgba(255,255,255,0.45); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.8rem; }
+.team-card .phone {
+  font-size: 0.95rem; font-weight: 700; color: var(--cyan);
+  display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+}
+
+/* ─── TICKET ─── */
+.ticket-wrap { display: flex; justify-content: center; margin-top: 3rem; }
+.ticket {
+  background: linear-gradient(135deg, #0d0020, #001a30);
+  border: 2px solid var(--gold);
+  border-radius: 30px;
+  padding: 3.5rem 4rem;
+  max-width: 600px; width: 100%;
+  position: relative;
+  box-shadow: 0 0 80px rgba(245,200,66,0.15), inset 0 0 60px rgba(245,200,66,0.03);
+}
+.ticket::before, .ticket::after {
+  content: ''; position: absolute;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--deep);
+  border: 2px solid var(--gold);
+  top: 50%; transform: translateY(-50%);
+}
+.ticket::before { left: -19px; }
+.ticket::after { right: -19px; }
+.ticket-dashed {
+  border-top: 2px dashed rgba(245,200,66,0.25);
+  margin: 1.5rem 0;
+}
+.ticket-header { text-align: center; margin-bottom: 1rem; }
+.ticket-event { font-family: 'Cinzel Decorative', serif; font-size: 0.8rem; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; margin-bottom: 0.3rem; }
+.ticket-price-big { font-family: 'Cinzel Decorative', serif; font-size: 3.5rem; color: #fff; line-height: 1; }
+.ticket-price-sub { font-size: 0.78rem; color: rgba(255,255,255,0.4); letter-spacing: 2px; }
+.ticket-list { list-style: none; }
+.ticket-list li {
+  font-size: 0.88rem; color: rgba(255,255,255,0.75);
+  display: flex; align-items: center; gap: 0.7rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.tick2 { color: var(--gold); font-size: 1rem; flex-shrink: 0; }
+
+/* ─── REGISTRATION FORM ─── */
+.form-outer {
+  max-width: 950px; margin: 3rem auto 0;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 4rem 3.5rem;
+  box-shadow: 0 0 80px rgba(245,200,66,0.05);
+}
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+.fg { display: flex; flex-direction: column; gap: 0.45rem; }
+.fg.full { grid-column: 1 / -1; }
+label {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: rgba(255,255,255,0.5);
+}
+input, select, textarea {
+  background: rgba(255,255,255,0.05);
+  border: 1.5px solid rgba(255,255,255,0.1);
+  border-radius: 12px; color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem; padding: 0.85rem 1.1rem;
+  transition: border-color 0.25s, box-shadow 0.25s;
+  outline: none; width: 100%;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(245,200,66,0.12);
+}
+select option { background: #0d0020; }
+textarea { resize: vertical; min-height: 90px; }
+.form-section-label {
+  grid-column: 1 / -1;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.1rem;
+  color: var(--gold);
+  letter-spacing: 2px;
+  padding-top: 1rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.form-section-label::after {
+  content: '';
+  flex: 1; height: 1px;
+  background: linear-gradient(90deg, rgba(245,200,66,0.3), transparent);
+}
+.form-hr { grid-column: 1 / -1; border: none; border-top: 1px solid rgba(255,255,255,0.07); }
+.checks {
+  display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.3rem;
+}
+.chk {
+  display: flex; align-items: center; gap: 0.5rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px; padding: 0.4rem 0.85rem;
+  font-size: 0.82rem; cursor: pointer;
+  transition: all 0.25s; font-family: 'Montserrat', sans-serif;
+  color: rgba(255,255,255,0.75);
+}
+.chk input[type="checkbox"], .chk input[type="radio"] {
+  width:auto; border:none; background:none;
+  padding:0; box-shadow:none; accent-color: var(--gold);
+}
+.chk:hover { border-color: var(--gold); color: var(--gold); background: rgba(245,200,66,0.05); }
+.radio-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.3rem; }
+.submit-btn {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, var(--gold), var(--orange), var(--pink));
+  color: #000; font-size: 1rem; font-weight: 900;
+  letter-spacing: 4px; text-transform: uppercase;
+  padding: 1.2rem; border: none; border-radius: 14px; cursor: pointer;
+  margin-top: 1rem;
+  box-shadow: 0 0 60px rgba(245,200,66,0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+  font-family: 'Cinzel Decorative', serif;
+}
+.submit-btn:hover { transform: translateY(-3px); box-shadow: 0 0 100px rgba(245,200,66,0.5); }
+.disc {
+  grid-column: 1 / -1;
+  font-size: 0.75rem; color: rgba(255,255,255,0.3);
+  text-align: center; line-height: 1.7; margin-top: 0.5rem;
+}
+
+/* ─── SUCCESS MODAL ─── */
+.modal-overlay {
+  display: none;
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(4,0,15,0.95);
+  backdrop-filter: blur(20px);
+  align-items: center; justify-content: center;
+}
+.modal-overlay.active { display: flex; }
+.modal-box {
+  background: linear-gradient(135deg, #0d0020, #001a30);
+  border: 2px solid var(--gold);
+  border-radius: 30px;
+  padding: 4rem 3rem;
+  max-width: 600px; width: 90%;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 0 120px rgba(245,200,66,0.2);
+  animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes popIn { from { opacity:0; transform:scale(0.7); } to { opacity:1; transform:scale(1); } }
+.modal-fireworks { font-size: 3rem; margin-bottom: 1rem; animation: bounce 1s ease infinite alternate; }
+@keyframes bounce { from { transform: translateY(0) scale(1); } to { transform: translateY(-10px) scale(1.1); } }
+.modal-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  background: linear-gradient(135deg, var(--gold), var(--pink), var(--cyan));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  margin-bottom: 1rem;
+}
+.modal-names {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  color: var(--gold);
+  margin: 1.2rem 0;
+  line-height: 1.6;
+}
+.modal-msg {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+.modal-details {
+  background: rgba(245,200,66,0.06);
+  border: 1px solid rgba(245,200,66,0.2);
+  border-radius: 16px;
+  padding: 1.2rem 2rem;
+  margin: 1.5rem 0;
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.8;
+}
+.modal-close {
+  background: linear-gradient(135deg, var(--gold), var(--orange));
+  color: #000; font-weight: 900;
+  border: none; padding: 0.9rem 3rem;
+  border-radius: 50px; cursor: pointer;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.9rem; letter-spacing: 2px;
+  box-shadow: 0 0 40px rgba(245,200,66,0.3);
+  transition: transform 0.2s;
+}
+.modal-close:hover { transform: scale(1.05); }
+.confetti-row { font-size: 1.5rem; letter-spacing: 4px; margin: 1rem 0; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: rgba(255,255,255,0.02);
+  border-top: 1px solid var(--border);
+  padding: 4rem 2rem;
+  text-align: center;
+  position: relative; z-index: 2;
+}
+.footer-logo {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 2rem;
+  background: linear-gradient(90deg, var(--gold), var(--pink), var(--cyan));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  margin-bottom: 0.5rem;
+}
+footer p { color: rgba(255,255,255,0.35); font-size: 0.82rem; line-height: 2; }
+.footer-divider {
+  width: 200px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 1.5rem auto;
+}
+
+@media (max-width: 700px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .form-grid { grid-template-columns: 1fr; }
+  .fg.full { grid-column: 1; }
+  .form-section-label { grid-column: 1; }
+  .form-hr { grid-column: 1; }
+  .submit-btn { grid-column: 1; }
+  .disc { grid-column: 1; }
+  .form-outer { padding: 2rem 1.2rem; }
+  .ticket { padding: 2.5rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Particle canvas -->
+<canvas id="particles"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">✦ Holi Splash 2026</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#costumes">Costumes</a></li>
+    <li><a href="#tickets">Tickets</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#register">Register</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="orb" style="width:500px;height:500px;background:var(--pink);left:-180px;top:-100px;opacity:0.09;animation-duration:14s;"></div>
+  <div class="orb" style="width:400px;height:400px;background:var(--violet);right:-120px;top:100px;opacity:0.1;animation-duration:10s;animation-delay:-4s;"></div>
+  <div class="orb" style="width:350px;height:350px;background:var(--cyan);left:35%;bottom:-80px;opacity:0.07;animation-duration:16s;animation-delay:-7s;"></div>
+  <div class="orb" style="width:300px;height:300px;background:var(--gold);right:20%;top:20%;opacity:0.05;animation-duration:12s;animation-delay:-2s;"></div>
+
+  <div class="eyebrow">✦ Hyderabad's Most Legendary Festival ✦</div>
+  <h1 class="hero-title">HOLI<br>SPLASH</h1>
+  <div class="hero-title-2">2026</div>
+  <p class="hero-tagline">"Where Colors Kiss the Ocean & Dreams Become Real"</p>
+  <div class="heaven-text">✦ More Than Heaven · Beyond Imagination · Above Paradise ✦</div>
+
+  <div class="hero-pills">
+    <div class="pill">📅 March 3, 2026</div>
+    <div class="pill">📍 Hyderabad Beach</div>
+    <div class="pill">🌊 Underwater Experience</div>
+    <div class="pill">🎪 20+ Events</div>
+    <div class="pill">👗 20 Exclusive Costumes</div>
+  </div>
+
+  <div class="price-badge">
+    <div class="label">All-Inclusive Festival Pass</div>
+    <div class="amount">₹ 20,00,000</div>
+  </div>
+
+  <div class="hero-btns">
+    <a href="#register" class="btn-primary">✦ Register Now</a>
+    <a href="#events" class="btn-outline">Explore Events</a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HEAVEN SECTION -->
+<div class="heaven-section" id="about">
+  <div class="heaven-inner">
+    <div class="stars-row">✦ ✦ ✦ ✦ ✦</div>
+    <div class="heaven-quote">"More Than Heaven —<br>This is Holi Splash"</div>
+    <p class="heaven-desc">
+      Imagine a place where the sky rains color, the ocean glows, music flows through the water like a divine river, and every soul dances freely. We did not create a festival. We crafted a dimension beyond heaven itself — where mortals experience the unimaginable, where joy has no ceiling, and where your soul will remember this day for eternity. Welcome to Holi Splash 2026. Welcome to something the universe has never witnessed before.
+    </p>
+    <div class="stars-row" style="margin-top:1.5rem;">🌊 🎨 🎵 🌺 ✨ 🍷 🌈 🎭 🌸</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- EVENTS -->
+<section class="section-wrap" id="events">
+  <div class="s-title"><span class="gold">Epic</span> Events & <span class="pink">Experiences</span></div>
+  <p class="s-sub">Every moment crafted to exceed your wildest fantasies</p>
+
+  <div class="events-grid">
+    <div class="event-card">
+      <div class="event-icon">🍷</div>
+      <h3>Wine Dance</h3>
+      <p>Sway and swirl under cascading wine fountains as our world-class DJs curate an intimate, intoxicating dance ritual under the stars. Premium vintages from across the globe flow freely.</p>
+    </div>
+    <div class="event-card">
+      <div class="event-icon">🍅</div>
+      <h3>Tomato Bath</h3>
+      <p>Inspired by La Tomatina — experience the ultimate tomato splash battle! Tonnes of fresh organic tomatoes transform the beach into a glorious red carnival of laughter and chaos.</p>
+    </div>
+    <div class="event-card">
+      <div class="event-icon">🍉</div>
+      <h3>Exotic Fruit Games</h3>
+      <p>Compete in thrilling fruit-themed games — watermelon races, mango catching, tropical fruit olympics, blind pineapple tasting duels, and the legendary Fruit King crown competition.</p>
+    </div>
+    <div class="event-card">
+      <div class="event-icon">🌊</div>
+      <h3>Underwater Holi</h3>
+      <p>The world's first certified underwater color festival. Scuba dive into a neon-drenched ocean world where biodegradable color clouds bloom beneath the waves. Pure magic.</p>
+    </div>
+    <div class="event-card">
+      <div class="event-icon">🎵</div>
+      <h3>Underwater Sound DJ</h3>
+      <p>Experience music like never before — our patented underwater speaker system delivers bass and melody beneath the surface. Dance in the ocean to the rhythm of the deep.</p>
+    </div>
+    <div class="event-card">
+      <div class="event-icon">🎨</div>
+      <h3>Color Powder Explosion</h3>
+      <p>Massive color cannons, powder bombs, and color rain machines detonate in synchronized choreography with the music. A visual masterpiece visible from the sky above.</p>
+    </div>
+    <div class="event-card">
+      <div class="event-icon">🎡</div>
+      <h3>Sky & Sea Adventures</h3>
+      <p>Parasailing over color clouds, jet ski races, underwater scooters, giant water trampolines, cliff diving, and midnight glow kayaking through illuminated waters.</p>
+    </div>
+    <div class="event-card">
+      <div class="event-icon">🌺</div>
+      <h3>Floral Color Ritual</h3>
+      <p>A sacred, breathtaking ceremony where 10,000 flower petals of every color are released into the wind and water simultaneously. A moment of divine transcendence.</p>
+    </div>
+    <div class="event-card">
+      <div class="event-icon">🎭</div>
+      <h3>Masquerade Color Ball</h3>
+      <p>A grand evening masquerade where guests wear their provided costumes and dance at a luxury ballroom tent by the beach — under golden chandeliers and raining rose petals.</p>
+    </div>
+    <div class="event-card">
+      <div class="event-icon">🍹</div>
+      <h3>Premium Bar & Dining</h3>
+      <p>Michelin-inspired chefs serve global cuisine. Mixologists craft signature cocktails. A 24-hour open bar with 50+ premium beverages, mocktails, and signature Holi Splash elixirs.</p>
+    </div>
+    <div class="event-card">
+      <div class="event-icon">🌠</div>
+      <h3>Midnight Color Fireworks</h3>
+      <p>A 30-minute grand finale fireworks show — each burst a different color, choreographed to a live orchestra. The most spectacular sky painting ever witnessed in Hyderabad.</p>
+    </div>
+    <div class="event-card">
+      <div class="event-icon">📸</div>
+      <h3>VIP Photo Universe</h3>
+      <p>12 exclusive photo zones, professional photographers, drone coverage, and a dedicated studio. Your memories, captured like art — delivered in a premium keepsake package.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COSTUMES -->
+<section class="costume-section" id="costumes">
+  <div class="section-wrap" style="padding:0 2rem;">
+    <div class="s-title"><span class="gold">20 Exclusive</span> Festival <span class="cyan-c">Costumes</span></div>
+    <p class="s-sub">Each guest receives ONE complimentary custom costume — designed for the gods</p>
+
+    <div class="costume-grid">
+      <div class="costume-item"><span class="costume-icon">🏛️</span>Royal Maharaja</div>
+      <div class="costume-item"><span class="costume-icon">🌸</span>Cherry Blossom Goddess</div>
+      <div class="costume-item"><span class="costume-icon">🌊</span>Ocean Deity</div>
+      <div class="costume-item"><span class="costume-icon">🔥</span>Fire Phoenix</div>
+      <div class="costume-item"><span class="costume-icon">🦋</span>Rainbow Butterfly</div>
+      <div class="costume-item"><span class="costume-icon">🌙</span>Moonlit Empress</div>
+      <div class="costume-item"><span class="costume-icon">⚡</span>Electric Storm</div>
+      <div class="costume-item"><span class="costume-icon">🌿</span>Jungle Enchantress</div>
+      <div class="costume-item"><span class="costume-icon">💎</span>Diamond Royale</div>
+      <div class="costume-item"><span class="costume-icon">🎭</span>Venetian Masque</div>
+      <div class="costume-item"><span class="costume-icon">🦚</span>Peacock Splendour</div>
+      <div class="costume-item"><span class="costume-icon">❄️</span>Arctic Aurora</div>
+      <div class="costume-item"><span class="costume-icon">🌺</span>Hibiscus Spirit</div>
+      <div class="costume-item"><span class="costume-icon">🏺</span>Egyptian Pharaoh</div>
+      <div class="costume-item"><span class="costume-icon">🌈</span>Prism Warrior</div>
+      <div class="costume-item"><span class="costume-icon">🐉</span>Dragon Sovereign</div>
+      <div class="costume-item"><span class="costume-icon">🌞</span>Solar Divinity</div>
+      <div class="costume-item"><span class="costume-icon">🪷</span>Lotus Ascendant</div>
+      <div class="costume-item"><span class="costume-icon">🦁</span>Golden Lion King</div>
+      <div class="costume-item"><span class="costume-icon">🌌</span>Galaxy Supreme</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TICKETS -->
+<section class="section-wrap" id="tickets">
+  <div class="s-title">Your <span class="gold">Golden</span> Ticket</div>
+  <p class="s-sub">One price. Every experience. Nothing held back.</p>
+  <div class="ticket-wrap">
+    <div class="ticket">
+      <div class="ticket-header">
+        <div class="ticket-event">✦ Holi Splash 2026 · March 3 · Hyderabad Beach ✦</div>
+        <div class="ticket-price-big">₹20 Lakhs</div>
+        <div class="ticket-price-sub">Per Person · All-Inclusive · Non-Refundable</div>
+      </div>
+      <div class="ticket-dashed"></div>
+      <ul class="ticket-list">
+        <li><span class="tick2">✦</span> Full Festival Access — Sunrise to Midnight</li>
+        <li><span class="tick2">✦</span> Underwater Scuba Holi Experience (Certified)</li>
+        <li><span class="tick2">✦</span> Wine Dance, Tomato Bath & Fruit Games</li>
+        <li><span class="tick2">✦</span> Underwater DJ Sound Experience</li>
+        <li><span class="tick2">✦</span> Your Choice of 1 Exclusive Festival Costume</li>
+        <li><span class="tick2">✦</span> All Adventure Activities Unlimited Access</li>
+        <li><span class="tick2">✦</span> Premium Gourmet Dining & Open Bar</li>
+        <li><span class="tick2">✦</span> VIP Lounge & Private Cabana</li>
+        <li><span class="tick2">✦</span> Grand Midnight Fireworks Show</li>
+        <li><span class="tick2">✦</span> Professional Photography & Drone Coverage</li>
+        <li><span class="tick2">✦</span> Festival Kit: Colors, Goggles, Gear & Merch</li>
+        <li><span class="tick2">✦</span> 24/7 Medical & Safety Team Onsite</li>
+      </ul>
+      <div class="ticket-dashed"></div>
+      <div style="text-align:center; font-size:0.78rem; color:rgba(255,255,255,0.35); letter-spacing:2px;">HOLI SPLASH · BEYOND HEAVEN · HYD 2026</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TEAM -->
+<section class="section-wrap" id="team">
+  <div class="s-title">Event <span class="gold">Management</span> <span class="cyan-c">Team</span></div>
+  <p class="s-sub">The brilliant minds behind your unforgettable experience</p>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar">👑</div>
+      <h4>Bheemesh</h4>
+      <div class="role">Chief Event Director</div>
+      <div class="phone">📞 9966691858</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">🌸</div>
+      <h4>Thaniskha</h4>
+      <div class="role">Operations Head</div>
+      <div class="phone">📞 9966111836</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">⭐</div>
+      <h4>Yokshitha Sri</h4>
+      <div class="role">Creative Director</div>
+      <div class="phone">📞 9999667798</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">🎨</div>
+      <h4>Anvika</h4>
+      <div class="role">Guest Experience Lead</div>
+      <div class="phone">📞 9911189999</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">🎵</div>
+      <h4>John Davis</h4>
+      <div class="role">Music & Entertainment</div>
+      <div class="phone">📞 9999666611</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- REGISTRATION -->
+<section class="section-wrap" id="register">
+  <div class="s-title"><span class="gold">Register</span> for <span class="pink">Greatness</span></div>
+  <p class="s-sub">Complete your registration — health details are mandatory for your safety</p>
+
+  <div class="form-outer">
+    <form id="regForm">
+      <div class="form-grid">
+
+        <div class="form-section-label">👤 Personal Information</div>
+
+        <div class="fg"><label>Full Name *</label><input type="text" placeholder="Your full legal name" required></div>
+        <div class="fg"><label>Date of Birth *</label><input type="date" required></div>
+        <div class="fg">
+          <label>Gender *</label>
+          <select required>
+            <option value="">Select</option>
+            <option>Male</option><option>Female</option>
+            <option>Non-Binary</option><option>Prefer not to say</option>
+          </select>
+        </div>
+        <div class="fg"><label>Nationality *</label><input type="text" placeholder="e.g. Indian" required></div>
+        <div class="fg"><label>Phone Number *</label><input type="tel" placeholder="+91 XXXXXXXXXX" required></div>
+        <div class="fg"><label>Email Address *</label><input type="email" placeholder="you@example.com" required></div>
+        <div class="fg full"><label>Emergency Contact Name & Number *</label><input type="text" placeholder="Name + phone of someone we can call in an emergency" required></div>
+        <div class="fg full">
+          <label>Costume Preference *</label>
+          <select required>
+            <option value="">Choose your complimentary festival costume</option>
+            <option>Royal Maharaja</option><option>Cherry Blossom Goddess</option>
+            <option>Ocean Deity</option><option>Fire Phoenix</option>
+            <option>Rainbow Butterfly</option><option>Moonlit Empress</option>
+            <option>Electric Storm</option><option>Jungle Enchantress</option>
+            <option>Diamond Royale</option><option>Venetian Masque</option>
+            <option>Peacock Splendour</option><option>Arctic Aurora</option>
+            <option>Hibiscus Spirit</option><option>Egyptian Pharaoh</option>
+            <option>Prism Warrior</option><option>Dragon Sovereign</option>
+            <option>Solar Divinity</option><option>Lotus Ascendant</option>
+            <option>Golden Lion King</option><option>Galaxy Supreme</option>
+          </select>
+        </div>
+
+        <div class="form-hr"></div>
+        <div class="form-section-label">🏥 Health Information</div>
+
+        <div class="fg"><label>Blood Group *</label>
+          <select required>
+            <option value="">Select</option>
+            <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+          </select>
+        </div>
+        <div class="fg"><label>Swimming Ability *</label>
+          <select required>
+            <option value="">Select</option>
+            <option>Cannot swim</option><option>Beginner</option>
+            <option>Intermediate</option><option>Expert / Certified Diver</option>
+          </select>
+        </div>
+        <div class="fg"><label>Height (cm)</label><input type="number" placeholder="e.g. 168" min="100" max="250"></div>
+        <div class="fg"><label>Weight (kg)</label><input type="number" placeholder="e.g. 65" min="30" max="300"></div>
+
+        <div class="fg full">
+          <label>Existing Health Conditions (select all that apply)</label>
+          <div class="checks">
+            <label class="chk"><input type="checkbox"> Heart Condition</label>
+            <label class="chk"><input type="checkbox"> Asthma</label>
+            <label class="chk"><input type="checkbox"> Epilepsy / Seizures</label>
+            <label class="chk"><input type="checkbox"> Diabetes</label>
+            <label class="chk"><input type="checkbox"> High / Low Blood Pressure</label>
+            <label class="chk"><input type="checkbox"> Anxiety / Panic Disorder</label>
+            <label class="chk"><input type="checkbox"> Back / Spine Issues</label>
+            <label class="chk"><input type="checkbox"> Skin Allergies</label>
+            <label class="chk"><input type="checkbox"> Ear Conditions</label>
+            <label class="chk"><input type="checkbox"> Pregnancy</label>
+            <label class="chk"><input type="checkbox"> Eye Conditions</label>
+            <label class="chk"><input type="checkbox"> None of the Above</label>
+          </div>
+        </div>
+        <div class="fg full"><label>Current Medications</label><textarea placeholder="List all medications you currently take..."></textarea></div>
+        <div class="fg full"><label>Known Allergies (food, medicine, environmental)</label><input type="text" placeholder="e.g. Penicillin, latex, shellfish, pollen..."></div>
+        <div class="fg full"><label>Additional Health Notes or Special Requirements</label><textarea placeholder="Any other conditions, physical limitations, accessibility needs..."></textarea></div>
+
+        <div class="form-hr"></div>
+        <div class="form-section-label">👨‍👩‍👧 Family Health Background</div>
+
+        <div class="fg full"><label>Your Previous Medical History</label><textarea placeholder="Past surgeries, hospitalizations, chronic conditions, major injuries..."></textarea></div>
+        <div class="fg"><label>Father's Health Conditions</label><textarea placeholder="e.g. Diabetes, heart disease..."></textarea></div>
+        <div class="fg"><label>Mother's Health Conditions</label><textarea placeholder="e.g. Hypertension, thyroid..."></textarea></div>
+        <div class="fg full">
+          <label>Hereditary / Genetic Conditions in Family</label>
+          <div class="checks">
+            <label class="chk"><input type="checkbox"> Cancer</label>
+            <label class="chk"><input type="checkbox"> Heart Disease</label>
+            <label class="chk"><input type="checkbox"> Stroke</label>
+            <label class="chk"><input type="checkbox"> Diabetes</label>
+            <label class="chk"><input type="checkbox"> Mental Health Disorders</label>
+            <label class="chk"><input type="checkbox"> Autoimmune Disorders</label>
+            <label class="chk"><input type="checkbox"> Neurological Conditions</label>
+            <label class="chk"><input type="checkbox"> None Known</label>
+          </div>
+        </div>
+
+        <div class="form-hr"></div>
+        <div class="form-section-label">🍹 Lifestyle Declaration</div>
+
+        <div class="fg">
+          <label>Alcohol Consumption *</label>
+          <div class="radio-row">
+            <label class="chk"><input type="radio" name="alc"> Never</label>
+            <label class="chk"><input type="radio" name="alc"> Occasionally</label>
+            <label class="chk"><input type="radio" name="alc"> Regularly</label>
+          </div>
+        </div>
+        <div class="fg">
+          <label>Tobacco / Smoking *</label>
+          <div class="radio-row">
+            <label class="chk"><input type="radio" name="tob"> Never</label>
+            <label class="chk"><input type="radio" name="tob"> Occasionally</label>
+            <label class="chk"><input type="radio" name="tob"> Regularly</label>
+          </div>
+        </div>
+        <div class="fg full">
+          <label>Recreational Substance Use (participants under influence denied entry) *</label>
+          <div class="radio-row">
+            <label class="chk"><input type="radio" name="sub"> No current use</label>
+            <label class="chk"><input type="radio" name="sub"> Past use only</label>
+            <label class="chk"><input type="radio" name="sub"> Prefer not to say</label>
+          </div>
+        </div>
+
+        <div class="form-hr"></div>
+        <div class="form-section-label">🎪 Activity Preferences</div>
+
+        <div class="fg full">
+          <label>Which experiences are you most excited for?</label>
+          <div class="checks">
+            <label class="chk"><input type="checkbox"> 🍷 Wine Dance</label>
+            <label class="chk"><input type="checkbox"> 🍅 Tomato Bath</label>
+            <label class="chk"><input type="checkbox"> 🍉 Fruit Games</label>
+            <label class="chk"><input type="checkbox"> 🌊 Underwater Scuba Holi</label>
+            <label class="chk"><input type="checkbox"> 🎵 Underwater DJ</label>
+            <label class="chk"><input type="checkbox"> 🎨 Color Powder Battle</label>
+            <label class="chk"><input type="checkbox"> 🏄 Water Rides & Adventures</label>
+            <label class="chk"><input type="checkbox"> 🌠 Midnight Fireworks</label>
+            <label class="chk"><input type="checkbox"> 🎭 Masquerade Ball</label>
+            <label class="chk"><input type="checkbox"> 🌺 Floral Color Ritual</label>
+            <label class="chk"><input type="checkbox"> 📸 VIP Photo Sessions</label>
+            <label class="chk"><input type="checkbox"> 🍹 Gourmet Dining & Bar</label>
+          </div>
+        </div>
+
+        <div class="form-hr"></div>
+        <div class="form-section-label">📋 Consent & Declaration</div>
+
+        <div class="fg full">
+          <label class="chk" style="width:100%;background:rgba(245,200,66,0.04);border-color:rgba(245,200,66,0.25);padding:1rem;">
+            <input type="checkbox" required>
+            I confirm all health and personal information provided is accurate and complete to the best of my knowledge.
+          </label>
+        </div>
+        <div class="fg full">
+          <label class="chk" style="width:100%;background:rgba(0,255,231,0.03);border-color:rgba(0,255,231,0.2);padding:1rem;">
+            <input type="checkbox" required>
+            I agree to the Terms & Conditions, Safety Rules, and Liability Waiver for Holi Splash 2026.
+          </label>
+        </div>
+        <div class="fg full">
+          <label class="chk" style="width:100%;background:rgba(255,45,120,0.04);border-color:rgba(255,45,120,0.2);padding:1rem;">
+            <input type="checkbox" required>
+            I confirm I am 18+ years of age and legally entering this agreement of my own free will.
+          </label>
+        </div>
+
+        <button type="submit" class="submit-btn">✦ Complete Registration & Secure My Pass ✦</button>
+
+        <p class="disc">⚠️ Your health information is collected solely for your safety and medical readiness at the event. All data is encrypted and will never be shared with third parties. Participants with certain conditions may be restricted from specific activities at the discretion of the medical team.</p>
+
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">✦ HOLI SPLASH 2026 ✦</div>
+  <div class="footer-divider"></div>
+  <p>March 3, 2026 · Hyderabad Beach · Beyond Heaven · Beyond Imagination</p>
+  <p>📧 info@holisplash2026.in &nbsp;·&nbsp; 📞 Contact our team above</p>
+  <div class="footer-divider"></div>
+  <p style="font-size:0.72rem; color:rgba(255,255,255,0.2);">© 2026 Holi Splash Events Pvt. Ltd. All Rights Reserved. &nbsp;|&nbsp; Terms &nbsp;|&nbsp; Privacy Policy</p>
+</footer>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-fireworks">🎉</div>
+    <div class="confetti-row">🎨 🌊 🎵 🍷 🍅 🌈</div>
+    <div class="modal-title">You're IN, Legend! 🎊</div>
+    <div class="modal-names">Dear Festival Soul — Welcome to Heaven! ✨</div>
+    <div class="modal-msg">
+      "Get ready to experience something the universe has never seen before. You are about to live a day that even the gods envy. Holi Splash 2026 awaits you — dress like royalty, dance like fire, splash like the ocean itself."
+    </div>
+    <div class="modal-details">
+      📅 <strong>Date:</strong> March 3, 2026<br>
+      📍 <strong>Venue:</strong> Hyderabad Beach — Underwater Zone<br>
+      🎫 <strong>Status:</strong> Registration Confirmed ✦<br>
+      💌 <strong>Next:</strong> Payment link & e-pass will be sent to your email shortly
+    </div>
+    <div class="confetti-row">🥂 🌟 🎭 👑 🌺 🎆</div>
+    <p style="font-size:0.82rem;color:rgba(255,255,255,0.45);margin-bottom:1.5rem;font-style:italic;">For queries, contact our legendary team: Bheemesh · Thaniskha · Yokshitha Sri · Anvika · John Davis</p>
+    <button class="modal-close" onclick="document.getElementById('modalOverlay').classList.remove('active')">✦ Close & Celebrate ✦</button>
+  </div>
+</div>
+
+<script>
+// ─── PARTICLE CANVAS ───
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+
+const colors = ['#f5c842','#ff2d78','#00ffe7','#7b00ff','#ff7a00','#e0008f','#ffffff'];
+const particles = [];
+
+for(let i = 0; i < 80; i++) {
+  particles.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 2.5 + 0.5,
+    dx: (Math.random() - 0.5) * 0.4,
+    dy: (Math.random() - 0.5) * 0.4,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    alpha: Math.random() * 0.5 + 0.1,
+  });
+}
+
+function animParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.globalAlpha = p.alpha;
+    ctx.fill();
+    p.x += p.dx; p.y += p.dy;
+    if(p.x < 0 || p.x > canvas.width) p.dx *= -1;
+    if(p.y < 0 || p.y > canvas.height) p.dy *= -1;
+  });
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animParticles);
+}
+animParticles();
+
+// ─── FORM SUBMIT ───
+document.getElementById('regForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  document.getElementById('modalOverlay').classList.add('active');
+});
+
+// ─── SMOOTH SCROLL ───
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    const t = document.querySelector(this.getAttribute('href'));
+    if(t) t.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// ─── NAV HIGHLIGHT ON SCROLL ───
+const sections = document.querySelectorAll('section[id], div[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if(window.scrollY >= s.offsetTop - 200) current = s.getAttribute('id');
+  });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current
+      ? 'var(--gold)' : 'rgba(255,255,255,0.6)';
+  });
+});
+</script>
+
+</body>
+</html>
